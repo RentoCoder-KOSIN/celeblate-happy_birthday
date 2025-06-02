@@ -31,15 +31,12 @@
       font-size: 3em;
       color: #ff3399;
       margin: 0;
-      text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc, 0 0 30px #ff99cc;
-      animation: glow 1.5s ease-in-out infinite alternate;
+      animation: glow 2s ease-in-out infinite alternate;
     }
 
     .center-message p {
       font-size: 1.5em;
       color: #444;
-      text-shadow: 0 0 5px #bbb;
-      animation: glow-p 2s ease-in-out infinite alternate;
     }
 
     @keyframes fadeIn {
@@ -48,17 +45,8 @@
     }
 
     @keyframes glow {
-      from {
-        text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc, 0 0 30px #ff99cc;
-      }
-      to {
-        text-shadow: 0 0 20px #ff99cc, 0 0 30px #ffccff, 0 0 40px #ffffff;
-      }
-    }
-
-    @keyframes glow-p {
-      from { text-shadow: 0 0 5px #bbb; }
-      to   { text-shadow: 0 0 15px #eee; }
+      from { text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc; }
+      to { text-shadow: 0 0 20px #ff66cc, 0 0 30px #ff99cc; }
     }
 
     .balloon {
@@ -67,10 +55,12 @@
       width: 40px;
       height: 60px;
       background-color: pink;
-      border-radius: 50% 50% 50% 50%;
+      border-radius: 50% / 60%;
       animation: floatUp 10s linear infinite;
       z-index: 1;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
     }
 
     .string {
@@ -94,6 +84,15 @@
       }
     }
 
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
     .confetti {
       position: absolute;
       width: 10px;
@@ -104,13 +103,19 @@
       z-index: 2;
     }
 
-    @keyframes fall {
+    @keyframes pop {
       0% {
-        transform: translateY(0) rotate(0deg);
+        transform: scale(1);
+        opacity: 1;
       }
       100% {
-        transform: translateY(100vh) rotate(360deg);
+        transform: scale(1.5) rotate(45deg);
+        opacity: 0;
       }
+    }
+
+    .balloon.pop {
+      animation: pop 0.4s ease-out forwards;
     }
   </style>
 </head>
@@ -132,6 +137,14 @@
       const string = document.createElement('div');
       string.className = 'string';
       balloon.appendChild(string);
+
+      // 💥クリックで破裂
+      balloon.addEventListener('click', () => {
+        balloon.classList.add('pop');
+        setTimeout(() => {
+          balloon.remove();
+        }, 400); // アニメーション時間と合わせる
+      });
 
       document.body.appendChild(balloon);
     }
