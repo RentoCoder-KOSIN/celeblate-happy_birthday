@@ -116,6 +116,29 @@
     .balloon.pop {
       animation: pop 0.4s ease-out forwards;
     }
+
+    .fragment {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background-color: pink;
+      border-radius: 50%;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: explode 0.6s ease-out forwards;
+      z-index: 9;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(0.5);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -137,12 +160,35 @@
       string.className = 'string';
       balloon.appendChild(string);
 
-      // 💥クリックで破裂
+      // 💥クリックで破裂＋破片
       balloon.addEventListener('click', () => {
         balloon.classList.add('pop');
+
+        // 🎆 破片生成
+        for (let j = 0; j < 8; j++) {
+          const fragment = document.createElement('div');
+          fragment.className = 'fragment';
+          fragment.style.left = balloon.offsetLeft + 20 + 'px';
+          fragment.style.top = balloon.offsetTop + 30 + 'px';
+          fragment.style.backgroundColor = balloon.style.backgroundColor;
+
+          const angle = Math.random() * 2 * Math.PI;
+          const distance = 40 + Math.random() * 40;
+          const x = Math.cos(angle) * distance + 'px';
+          const y = Math.sin(angle) * distance + 'px';
+          fragment.style.setProperty('--x', x);
+          fragment.style.setProperty('--y', y);
+
+          document.body.appendChild(fragment);
+
+          setTimeout(() => {
+            fragment.remove();
+          }, 600);
+        }
+
         setTimeout(() => {
           balloon.remove();
-        }, 400); // アニメーションの長さに合わせる
+        }, 400);
       });
 
       document.body.appendChild(balloon);
