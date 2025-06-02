@@ -60,7 +60,6 @@
       z-index: 1;
       cursor: pointer;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s;
     }
 
     .string {
@@ -84,15 +83,6 @@
       }
     }
 
-    @keyframes fall {
-      0% {
-        transform: translateY(0) rotate(0deg);
-      }
-      100% {
-        transform: translateY(100vh) rotate(360deg);
-      }
-    }
-
     .confetti {
       position: absolute;
       width: 10px;
@@ -101,6 +91,15 @@
       animation: fall 5s infinite;
       opacity: 0.8;
       z-index: 2;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
     }
 
     @keyframes pop {
@@ -143,7 +142,7 @@
         balloon.classList.add('pop');
         setTimeout(() => {
           balloon.remove();
-        }, 400); // アニメーション時間と合わせる
+        }, 400); // アニメーションの長さに合わせる
       });
 
       document.body.appendChild(balloon);
