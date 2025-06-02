@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <title>誕生日おめでとう！</title>
   <style>
     body {
@@ -25,55 +25,52 @@
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
       animation: fadeIn 2s ease-in-out;
       z-index: 10;
-      background-clip: padding-box;
     }
 
     .center-message h1 {
       font-size: 3em;
       color: #ff3399;
       margin: 0;
-      background: linear-gradient(270deg, #ff3399, #ff66cc, #ff3399);
-      background-size: 600% 600%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: glowingText 8s ease infinite;
+      text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc, 0 0 30px #ff99cc;
+      animation: glow 1.5s ease-in-out infinite alternate;
     }
 
     .center-message p {
       font-size: 1.5em;
       color: #444;
+      text-shadow: 0 0 5px #bbb;
+      animation: glow-p 2s ease-in-out infinite alternate;
     }
 
     @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -40%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    @keyframes glow {
       from {
-        opacity: 0;
-        transform: translate(-50%, -40%);
+        text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc, 0 0 30px #ff99cc;
       }
       to {
-        opacity: 1;
-        transform: translate(-50%, -50%);
+        text-shadow: 0 0 20px #ff99cc, 0 0 30px #ffccff, 0 0 40px #ffffff;
       }
     }
 
-    @keyframes glowingText {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
+    @keyframes glow-p {
+      from { text-shadow: 0 0 5px #bbb; }
+      to   { text-shadow: 0 0 15px #eee; }
     }
 
     .balloon {
       position: absolute;
       bottom: -120px;
+      width: 40px;
+      height: 60px;
+      background-color: pink;
+      border-radius: 50% 50% 50% 50%;
       animation: floatUp 10s linear infinite;
       z-index: 1;
-      cursor: pointer;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     }
 
     .string {
@@ -91,23 +88,9 @@
         bottom: -120px;
         transform: translateX(0);
       }
-      50% {
-        transform: translateX(20px);
-      }
       100% {
         bottom: 110%;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes burst {
-      0% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      100% {
-        transform: scale(1.5) rotate(20deg);
-        opacity: 0;
+        transform: translateX(50px);
       }
     }
 
@@ -129,26 +112,6 @@
         transform: translateY(100vh) rotate(360deg);
       }
     }
-
-    /* 破片用 */
-    .shard {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background-color: inherit;
-      opacity: 1;
-      border-radius: 30%;
-      pointer-events: none;
-      animation: shardFly 0.6s forwards;
-      z-index: 3;
-    }
-
-    @keyframes shardFly {
-      to {
-        transform: translate(var(--x), var(--y)) rotate(360deg) scale(0);
-        opacity: 0;
-      }
-    }
   </style>
 </head>
 <body>
@@ -158,74 +121,17 @@
   </div>
 
   <script>
-    // 破片を作って飛ばす関数
-    function createShards(x, y, color) {
-      const shardsCount = 8;
-      for (let i = 0; i < shardsCount; i++) {
-        const shard = document.createElement('div');
-        shard.className = 'shard';
-        shard.style.left = x + 'px';
-        shard.style.top = y + 'px';
-        shard.style.backgroundColor = color;
-
-        // 飛び散る方向・距離をランダムにセット
-        const angle = Math.random() * 2 * Math.PI;
-        const distance = 30 + Math.random() * 20; // 30~50px
-        const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance;
-
-        // CSS変数で動きを制御
-        shard.style.setProperty('--x', dx + 'px');
-        shard.style.setProperty('--y', dy + 'px');
-
-        document.body.appendChild(shard);
-
-        // 0.6秒後に破片削除
-        setTimeout(() => {
-          shard.remove();
-        }, 600);
-      }
-    }
-
     // 🎈風船生成
     for (let i = 0; i < 10; i++) {
       const balloon = document.createElement('div');
       balloon.className = 'balloon';
-
       balloon.style.left = Math.random() * 100 + 'vw';
-
-      const shapes = [
-        '50% 50% 50% 50%', // 丸
-        '60% 40% 60% 40%', // 縦長
-        '40% 60% 40% 60%', // 横長
-        '50% 60% 50% 60%', // やや縦長
-      ];
-      balloon.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)];
-
       balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
       balloon.style.animationDuration = (8 + Math.random() * 4) + 's';
 
       const string = document.createElement('div');
       string.className = 'string';
       balloon.appendChild(string);
-
-      balloon.addEventListener('click', (e) => {
-        balloon.style.animation = 'burst 0.5s forwards';
-        balloon.style.pointerEvents = 'none';
-
-        // 風船の位置取得（viewport座標で）
-        const rect = balloon.getBoundingClientRect();
-        // 風船の中心あたりを基準に
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        // 破片を飛ばす
-        createShards(centerX, centerY, balloon.style.backgroundColor);
-
-        setTimeout(() => {
-          balloon.remove();
-        }, 500);
-      });
 
       document.body.appendChild(balloon);
     }
