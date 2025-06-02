@@ -161,35 +161,37 @@
       balloon.appendChild(string);
 
       // 💥クリックで破裂＋破片
-      balloon.addEventListener('click', () => {
-        balloon.classList.add('pop');
+balloon.addEventListener('click', () => {
+  balloon.classList.add('pop');
 
-        // 🎆 破片生成
-        for (let j = 0; j < 8; j++) {
-          const fragment = document.createElement('div');
-          fragment.className = 'fragment';
-          fragment.style.left = balloon.offsetLeft + 20 + 'px';
-          fragment.style.top = balloon.offsetTop + 30 + 'px';
-          fragment.style.backgroundColor = balloon.style.backgroundColor;
+  const rect = balloon.getBoundingClientRect();
 
-          const angle = Math.random() * 2 * Math.PI;
-          const distance = 40 + Math.random() * 40;
-          const x = Math.cos(angle) * distance + 'px';
-          const y = Math.sin(angle) * distance + 'px';
-          fragment.style.setProperty('--x', x);
-          fragment.style.setProperty('--y', y);
+  for (let j = 0; j < 8; j++) {
+    const fragment = document.createElement('div');
+    fragment.className = 'fragment';
+    fragment.style.left = rect.left + rect.width / 2 + 'px';
+    fragment.style.top = rect.top + rect.height / 2 + 'px';
+    fragment.style.backgroundColor = balloon.style.backgroundColor;
 
-          document.body.appendChild(fragment);
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = 40 + Math.random() * 40;
+    const x = Math.cos(angle) * distance + 'px';
+    const y = Math.sin(angle) * distance + 'px';
+    fragment.style.setProperty('--x', x);
+    fragment.style.setProperty('--y', y);
 
-          setTimeout(() => {
-            fragment.remove();
-          }, 600);
-        }
+    document.body.appendChild(fragment);
 
-        setTimeout(() => {
-          balloon.remove();
-        }, 400);
-      });
+    setTimeout(() => {
+      fragment.remove();
+    }, 600);
+  }
+
+  setTimeout(() => {
+    balloon.remove();
+  }, 400);
+});
+
 
       document.body.appendChild(balloon);
     }
