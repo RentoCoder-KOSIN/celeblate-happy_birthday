@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>誕生日おめでとう！</title>
   <style>
     body {
@@ -11,6 +11,7 @@
       height: 100vh;
       overflow: hidden;
       font-family: 'Segoe UI', Meiryo, sans-serif;
+      position: relative;
     }
 
     .center-message {
@@ -40,13 +41,23 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translate(-50%, -40%); }
-      to { opacity: 1; transform: translate(-50%, -50%); }
+      from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
     }
 
     @keyframes glow {
-      from { text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc; }
-      to { text-shadow: 0 0 20px #ff66cc, 0 0 30px #ff99cc; }
+      from {
+        text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc;
+      }
+      to {
+        text-shadow: 0 0 20px #ff66cc, 0 0 30px #ff99cc;
+      }
     }
 
     .balloon {
@@ -56,7 +67,7 @@
       height: 60px;
       background-color: pink;
       border-radius: 50% / 60%;
-      animation: floatUp 10s linear infinite;
+      animation: floatUp linear infinite;
       z-index: 1;
       cursor: pointer;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
@@ -148,8 +159,8 @@
   </div>
 
   <script>
-    // 🎈風船生成
-    for (let i = 0; i < 10; i++) {
+    // 風船を作る関数
+    function createBalloon() {
       const balloon = document.createElement('div');
       balloon.className = 'balloon';
       balloon.style.left = Math.random() * 100 + 'vw';
@@ -160,43 +171,47 @@
       string.className = 'string';
       balloon.appendChild(string);
 
-      // 💥クリックで破裂＋破片
-balloon.addEventListener('click', () => {
-  balloon.classList.add('pop');
+      balloon.addEventListener('click', () => {
+        if (balloon.classList.contains('pop')) return; // 連打防止
+        balloon.classList.add('pop');
 
-  const rect = balloon.getBoundingClientRect();
+        const rect = balloon.getBoundingClientRect();
 
-  for (let j = 0; j < 8; j++) {
-    const fragment = document.createElement('div');
-    fragment.className = 'fragment';
-    fragment.style.left = rect.left + rect.width / 2 + 'px';
-    fragment.style.top = rect.top + rect.height / 2 + 'px';
-    fragment.style.backgroundColor = balloon.style.backgroundColor;
+        for (let j = 0; j < 8; j++) {
+          const fragment = document.createElement('div');
+          fragment.className = 'fragment';
+          fragment.style.left = rect.left + rect.width / 2 + 'px';
+          fragment.style.top = rect.top + rect.height / 2 + 'px';
+          fragment.style.backgroundColor = balloon.style.backgroundColor;
 
-    const angle = Math.random() * 2 * Math.PI;
-    const distance = 40 + Math.random() * 40;
-    const x = Math.cos(angle) * distance + 'px';
-    const y = Math.sin(angle) * distance + 'px';
-    fragment.style.setProperty('--x', x);
-    fragment.style.setProperty('--y', y);
+          const angle = Math.random() * 2 * Math.PI;
+          const distance = 40 + Math.random() * 40;
+          const x = Math.cos(angle) * distance + 'px';
+          const y = Math.sin(angle) * distance + 'px';
+          fragment.style.setProperty('--x', x);
+          fragment.style.setProperty('--y', y);
 
-    document.body.appendChild(fragment);
+          document.body.appendChild(fragment);
 
-    setTimeout(() => {
-      fragment.remove();
-    }, 600);
-  }
+          setTimeout(() => {
+            fragment.remove();
+          }, 600);
+        }
 
-  setTimeout(() => {
-    balloon.remove();
-  }, 400);
-});
-
+        setTimeout(() => {
+          balloon.remove();
+        }, 400);
+      });
 
       document.body.appendChild(balloon);
     }
 
-    // 🎊紙吹雪生成
+    // 10個の風船を作る
+    for (let i = 0; i < 10; i++) {
+      createBalloon();
+    }
+
+    // 紙吹雪生成
     for (let i = 0; i < 50; i++) {
       const confetti = document.createElement('div');
       confetti.className = 'confetti';
