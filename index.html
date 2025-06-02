@@ -7,50 +7,109 @@
     body {
       margin: 0;
       padding: 0;
+      background: linear-gradient(to right, #ffe6f0, #e6f7ff);
       height: 100vh;
-      background: linear-gradient(to right, #ffccff, #ccffff);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      overflow: hidden;
+      font-family: 'Segoe UI', Meiryo, sans-serif;
     }
 
-    .message {
+    .center-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       text-align: center;
-      background-color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.8);
       padding: 40px;
       border-radius: 20px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
       animation: fadeIn 2s ease-in-out;
     }
 
-    .message h1 {
+    .center-message h1 {
       font-size: 3em;
-      color: #ff66cc;
-      margin-bottom: 20px;
+      color: #ff3399;
+      margin: 0;
     }
 
-    .message p {
+    .center-message p {
       font-size: 1.5em;
-      color: #666;
+      color: #444;
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
+      from { opacity: 0; transform: translate(-50%, -40%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px;
+      height: 60px;
+      background-color: pink;
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: -100px;
+        transform: translateX(0);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      100% {
+        bottom: 110%;
+        transform: translateX(100px);
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffcc00;
+      animation: fall 5s infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
       }
     }
   </style>
 </head>
 <body>
-  <div class="message">
-    <h1>🎂 誕生日おめでとう！ 🎉</h1>
-    <p>素敵な一年になりますように！</p>
+  <div class="center-message">
+    <h1>🎉 誕生日おめでとう！ 🎂</h1>
+    <p>今日が素晴らしい日になりますように！</p>
   </div>
+
+  <script>
+    // 🎈風船を複数作成
+    for (let i = 0; i < 10; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+      balloon.style.animationDuration = (8 + Math.random() * 4) + 's';
+      document.body.appendChild(balloon);
+    }
+
+    // 🎊紙吹雪を複数作成
+    for (let i = 0; i < 50; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = Math.random() * -100 + 'px';
+      confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 60%)`;
+      confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+      confetti.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(confetti);
+    }
+  </script>
 </body>
 </html>
