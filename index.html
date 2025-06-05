@@ -11,7 +11,7 @@
       height: 100vh;
       overflow: hidden;
       font-family: 'Segoe UI', Meiryo, sans-serif;
-      position: relative; /* 破片の座標の基準にする */
+      position: relative;
     }
 
     .center-message {
@@ -139,6 +139,37 @@
         opacity: 0;
       }
     }
+
+    /* 🎁 プレゼントスタイル */
+    .present {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 5rem;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.3s ease;
+    }
+
+    .present:hover {
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    .present.opened::after {
+      content: "✨ サプライズ！ ✨";
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px 30px;
+      border-radius: 15px;
+      font-size: 1.5rem;
+      color: #e91e63;
+      white-space: nowrap;
+      animation: fadeIn 1s ease-out;
+    }
   </style>
 </head>
 <body>
@@ -146,6 +177,9 @@
     <h1>🎉 誕生日おめでとう！ 🎂</h1>
     <p>今日が素晴らしい日になりますように！</p>
   </div>
+
+  <!-- 🎁 プレゼント -->
+  <div class="present" id="presentBox">🎁</div>
 
   <script>
     // 🎈風船生成
@@ -210,6 +244,26 @@
       confetti.style.animationDelay = Math.random() * 5 + 's';
       document.body.appendChild(confetti);
     }
+
+    // 🎁プレゼントクリック演出
+    const present = document.getElementById('presentBox');
+    present.addEventListener('click', () => {
+      if (present.classList.contains('opened')) return;
+      present.classList.add('opened');
+
+      // 🎊追加の紙吹雪
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '50%';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 60%)`;
+        confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    });
   </script>
 </body>
 </html>
