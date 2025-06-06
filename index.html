@@ -140,7 +140,6 @@
       }
     }
 
-    /* 🎁 プレゼントスタイル */
     .present {
       position: absolute;
       bottom: 20px;
@@ -173,19 +172,17 @@
   </style>
 </head>
 <body>
-  <audio id="bgm" src="happybirthday.mp3" autoplay loop></audio>
+  <!-- 🔊 音楽（クリックで再生） -->
+  <audio id="bgm" src="happybirthday.mp3" loop></audio>
 
   <div class="center-message">
     <h1>🎉 誕生日おめでとう 🎂</h1>
     <p>これからもよろしく</p>
   </div>
 
-  <!-- 🎁 プレゼント -->
   <div class="present" id="presentBox">
-  <!--<img src="https://cdn.pixabay.com/photo/2013/07/13/12/44/gift-160307_960_720.png" alt="プレゼント" width="100" />-->
-  <p style="text-align:center;">クリック</p>
-</div>
-
+    <p style="text-align:center;">クリック</p>
+  </div>
 
   <script>
     // 🎈風船生成
@@ -200,7 +197,6 @@
       string.className = 'string';
       balloon.appendChild(string);
 
-      // 💥クリックで破裂
       balloon.addEventListener('click', () => {
         if (balloon.classList.contains('pop')) return;
         balloon.classList.add('pop');
@@ -251,11 +247,19 @@
       document.body.appendChild(confetti);
     }
 
-    // 🎁プレゼントクリック演出
+    // 🎁プレゼントクリック演出 + 音楽再生
     const present = document.getElementById('presentBox');
     present.addEventListener('click', () => {
       if (present.classList.contains('opened')) return;
       present.classList.add('opened');
+
+      // 🔊 音楽再生
+      const bgm = document.getElementById('bgm');
+      if (bgm.paused) {
+        bgm.play().catch(err => {
+          console.error("音楽再生エラー:", err);
+        });
+      }
 
       // 🎊追加の紙吹雪
       for (let i = 0; i < 30; i++) {
